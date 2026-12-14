@@ -243,6 +243,169 @@ static void test_casp(void)
 }
 
 
+
+/* ---------------- レジスタ重複 (alias) テスト ----------------
+ * Rs==Rt, Rt==Rn, Rs==Rn, 全部同じ, X30, XZR の組み合わせ。
+ * 実装が「全オペランドを読んでから Rt/Rs を書く」順序を守っているかを見る。
+ * (参考: ios-on-switch-lmao translate/arm64e/test/lse_semantics.c の regsets、
+ *        SildurFX/LSE-Emu docs/TESTING.md の register-overlap テスト)
+ * regs[0..5] = x0..x5, regs[6] = x30。命令の復帰は x16 経由 (x30 を被演算子にできるように)。
+ */
+extern void exec_stub_alias(uint64_t *regs, void *code);
+__asm__(
+    ".text\n"
+    ".globl exec_stub_alias\n"
+    "exec_stub_alias:\n"
+    "  stp x29, x30, [sp, #-16]!\n"
+    "  mov x9, x0\n"
+    "  mov x10, x1\n"
+    "  ldp x0, x1, [x9, #0]\n"
+    "  ldp x2, x3, [x9, #16]\n"
+    "  ldp x4, x5, [x9, #32]\n"
+    "  ldr x30, [x9, #48]\n"
+    "  adr x16, 1f\n"
+    "  br x10\n"
+    "1:\n"
+    "  stp x0, x1, [x9, #0]\n"
+    "  stp x2, x3, [x9, #16]\n"
+    "  stp x4, x5, [x9, #32]\n"
+    "  str x30, [x9, #48]\n"
+    "  ldp x29, x30, [sp], #16\n"
+    "  ret\n");
+
+static int slot_of(unsigned r) { return r <= 5 ? (int)r : (r == 30 ? 6 : -1); }
+static void setr(uint64_t *init, unsigned r, uint64_t v) { int s = slot_of(r); if (s >= 0) init[s] = v; }
+static void alias_base(uint64_t *init)
+{
+    for (int i = 0; i < 6; i++) init[i] = 0xF0E0D0C0B0A09080ULL + 0x0101010101010101ULL * (uint64_t)i;
+    init[6] = 0x3030303030303030ULL;
+}
+
+static uint64_t abuf[4] __attribute__((aligned(16)));
+
+static uint64_t run_alias(uint64_t h, uint32_t insn, const uint64_t *init, uint64_t m0, uint64_t m1)
+{
+    uint64_t *buf = abuf;
+    buf[0] = m0; buf[1] = m1;
+    buf[2] = 0xC0FFEE0011223344ULL; buf[3] = 0x5566778899AABBCCULL;   /* カナリア */
+
+    code[0] = insn;
+    code[1] = 0xd61f0200;                                             /* br x16 */
+    __builtin___clear_cache((char *)code, (char *)(code + 2));
+
+    uint64_t regs[7];
+    for (int i = 0; i < 7; i++) regs[i] = init[i];
+    exec_stub_alias(regs, code);
+
+    for (int i = 0; i < 7; i++) h = fnv(h, regs[i]);
+    for (int i = 0; i < 4; i++) h = fnv(h, buf[i]);
+    return h;
+}
+
+static const unsigned amo_sets[][3] = {   /* rs, rt, rn */
+    {2, 2, 0}, {2, 0, 0}, {0, 4, 0}, {0, 0, 0}, {3, 2, 3}, {2, 3, 3},
+    {30, 4, 0}, {2, 30, 0}, {2, 4, 30}, {30, 30, 30}, {31, 0, 0}, {0, 31, 0}, {31, 31, 0}, {30, 0, 0},
+};
+static const unsigned casp_sets[][3] = {
+    {2, 2, 0}, {2, 4, 0}, {2, 4, 3}, {2, 4, 5}, {4, 2, 3}, {2, 4, 2}, {2, 4, 4}, {0, 2, 1}, {0, 0, 0},
+    {30, 2, 0}, {2, 30, 0}, {30, 30, 0}, {30, 4, 2}, {2, 4, 30},
+};
+#define NAMT(a) (sizeof(a) / sizeof((a)[0]))
+
+static void test_alias(void)
+{
+    const uint64_t addr = (uint64_t)(uintptr_t)abuf;
+    /* メモリ値: 通常の境界値 + アドレス自身 (Rs/Rt==Rn のとき CAS が一致する経路を通す) */
+    uint64_t mem[NVALS + 1];
+    for (unsigned i = 0; i < NVALS; i++) mem[i] = vals[i];
+    mem[NVALS] = addr;
+
+    for (int op = 0; op < 9; op++)
+    for (unsigned s = 0; s < NAMT(amo_sets); s++) {
+        unsigned rs = amo_sets[s][0], rt = amo_sets[s][1], rn = amo_sets[s][2];
+        uint64_t h = 14695981039346656037ULL;
+        int n = 0;
+        for (int sz = 0; sz < 4; sz++)
+        for (int al = 0; al < 2; al++) {                     /* (A,L) = (0,0) / (1,1) */
+            unsigned o3 = (op == 8), opc = (op == 8) ? 0 : op;
+            uint32_t insn = ((uint32_t)sz << 30) | 0x38200000u | (al << 23) | (al << 22) |
+                            (rs << 16) | (o3 << 15) | (opc << 12) | (rn << 5) | rt;
+            for (unsigned i = 0; i <= NVALS; i++)
+            for (unsigned j = 0; j < NVALS; j++) {
+                uint64_t init[7]; alias_base(init);
+                setr(init, rs, vals[j]);
+                setr(init, rn, addr);                       /* Rn は最後に確定 */
+                h = run_alias(h, insn, init, mem[i], ~mem[i]);
+                n++;
+            }
+        }
+        char name[64];
+        snprintf(name, sizeof name, "alias %s rs=%u rt=%u rn=%u", amo_names[op], rs, rt, rn);
+        group_done(name, h, n);
+    }
+
+    for (unsigned s = 0; s < NAMT(amo_sets); s++) {
+        unsigned rs = amo_sets[s][0], rt = amo_sets[s][1], rn = amo_sets[s][2];
+        uint64_t h = 14695981039346656037ULL;
+        int n = 0;
+        for (int sz = 0; sz < 4; sz++)
+        for (int al = 0; al < 2; al++) {
+            uint32_t insn = ((uint32_t)sz << 30) | 0x08A07C00u | (al << 22) | (al << 15) |
+                            (rs << 16) | (rn << 5) | rt;
+            for (unsigned i = 0; i <= NVALS; i++) {
+                uint64_t m = mem[i];
+                uint64_t cand[] = { m, m ^ 0xFF00ULL, m ^ 0xFFFFFFFF00000000ULL, m ^ 1,
+                                    vals[(i + 3) % NVALS], ~m };
+                for (unsigned k = 0; k < sizeof cand / sizeof cand[0]; k++) {
+                    uint64_t init[7]; alias_base(init);
+                    setr(init, rt, 0x7777777777777777ULL ^ cand[k]);
+                    setr(init, rs, cand[k]);                /* Rs==Rt のときは Rs 側が残る */
+                    setr(init, rn, addr);
+                    h = run_alias(h, insn, init, m, ~m);
+                    n++;
+                }
+            }
+        }
+        char name[64];
+        snprintf(name, sizeof name, "alias cas rs=%u rt=%u rn=%u", rs, rt, rn);
+        group_done(name, h, n);
+    }
+
+    for (unsigned s = 0; s < NAMT(casp_sets); s++) {
+        unsigned rs = casp_sets[s][0], rt = casp_sets[s][1], rn = casp_sets[s][2];
+        uint64_t h = 14695981039346656037ULL;
+        int n = 0;
+        for (int sz = 0; sz < 2; sz++)
+        for (int al = 0; al < 2; al++) {
+            uint32_t insn = ((uint32_t)sz << 30) | 0x08207C00u | (al << 22) | (al << 15) |
+                            (rs << 16) | (rn << 5) | rt;
+            for (unsigned i = 0; i <= NVALS; i++)
+            for (unsigned j = 0; j < NVALS; j += 2) {
+                uint64_t m0 = mem[i], m1 = vals[j];
+                uint64_t f0, f1;
+                if (sz == 0) { f0 = m0 & 0xffffffffULL; f1 = m0 >> 32; }
+                else         { f0 = m0; f1 = m1; }
+                for (int match = 0; match < 3; match++) {
+                    uint64_t e0 = (match == 2) ? ~f0 : f0;
+                    uint64_t e1 = (match == 1) ? ~f1 : f1;
+                    if (sz == 0) { e0 |= 0xABCD000000000000ULL; e1 |= 0x1234000000000000ULL; }
+                    uint64_t init[7]; alias_base(init);
+                    setr(init, rt, 0xAAAAAAAAAAAAAAA1ULL);
+                    setr(init, rt + 1, 0xBBBBBBBBBBBBBBB2ULL);
+                    setr(init, rs, e0);
+                    setr(init, rs + 1, e1);
+                    setr(init, rn, addr);
+                    h = run_alias(h, insn, init, m0, m1);
+                    n++;
+                }
+            }
+        }
+        char name[64];
+        snprintf(name, sizeof name, "alias casp rs=%u rt=%u rn=%u", rs, rt, rn);
+        group_done(name, h, n);
+    }
+}
+
 /* ---------------- エラー経路 (トラップ不要: 関数を直接呼ぶ) ---------------- */
 static int test_errors(void)
 {
@@ -348,6 +511,7 @@ int main(int argc, char **argv)
     test_amo();
     test_cas();
     test_casp();
+    test_alias();
     int bad = test_threads();
     bad += test_errors();
 

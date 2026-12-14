@@ -33,9 +33,11 @@ int r = lse_emulate(&c, insn);                       // insn = *(u32*)elr
 - `qemu-aarch64 -cpu max` : 本物の LSE で実行 → 期待値
 - `qemu-aarch64 -cpu cortex-a57` : LSE 無し (v8.0)。SIGILL → `lse_emulate` → 続行
 
-結果: **632 グループ / 約 20 万トラップで完全一致**。
+結果: **786 グループ / 約 47 万トラップで完全一致**。
 
 - 全エンコード網羅: 9 演算 × 4 サイズ × A/L × {通常, Rt=XZR(ST*), Rs=XZR, Rn=SP}、CAS 4 サイズ × A/L、CASP W/X
+- レジスタ重複 (alias): Rs=Rt / Rt=Rn / Rs=Rn / 3つ同一 / X30 / XZR の組み合わせ (CASP は Rn がペア内、Rs・Rt=X30 を含む)。
+  「Rt を書いてから Rn を読む」類の順序バグは、このテストでだけ検出できる (変異テストで確認)
 - 境界値 (符号境界、サイズ切り詰め、上位ゴミ、CAS の「上位だけ違う」ケース)
 - 4 スレッド並行で `LDADDAL` / `CASAL` のカウンタが厳密に一致 (他コアに対してアトミック)
 - エラー経路 (ALIGN / UNDEF / NOT_LSE) の単体テスト
