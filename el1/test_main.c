@@ -57,8 +57,14 @@ int main(void)
         : "=&r"(a), "=&r"(b) : "r"(&st0[510]) : "memory");
     check(b == 8, "rn=sp (SP0)");
 
-    __asm__ volatile("mov %0, %1\n udf #0" : "=&r"(a) : "r"(keep));
-    check(chained == 1 && a == keep, "non-LSE undefined is chained");
+    /* 自然アラインでない LSE はエミュレートせず、元のハンドラへ渡す (メモリは触らない) */
+    uint64_t before = chained;
+    m[0] = 5;
+    __asm__ volatile(LSE "ldaddal %w2, %w0, [%1]" : "=&r"(a) : "r"((uintptr_t)m + 1), "r"(7ULL) : "memory");
+    check(chained == before + 1 && m[0] == 5, "unaligned LSE is chained, memory untouched");
+
+    __asm__ volatile("mov %0, %1\n udf #0" : "=&r"(a) : "r"(keep) : "memory");
+    check(chained == before + 2 && a == keep, "non-LSE undefined is chained");
 
     puts_(fails ? "RESULT: FAIL\n" : "RESULT: PASS\n");
     return 0;

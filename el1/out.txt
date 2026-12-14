@@ -1,0 +1,11 @@
+ok   ldaddal w
+ok   swpal x
+ok   casal match
+ok   casal mismatch
+ok   caspal mismatch
+ok   caspal match
+ok   rn=sp (SPx), flags kept
+ok   rn=sp (SP0)
+ok   unaligned LSE is chained, memory untouched
+ok   non-LSE undefined is chained
+RESULT: PASS

@@ -1,0 +1,790 @@
+mode=emul HWCAP_ATOMICS=0
+ldaddb                 cases=225   hash=8c065a9dcfa94377
+ldaddb rt=xzr          cases=225   hash=64c08dbecd9b2129
+ldaddb rs=xzr          cases=225   hash=2d0a6ec7babd10e4
+ldaddb rn=sp           cases=225   hash=8c065a9dcfa94377
+ldaddlb                cases=225   hash=8c065a9dcfa94377
+ldaddlb rt=xzr         cases=225   hash=64c08dbecd9b2129
+ldaddlb rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldaddlb rn=sp          cases=225   hash=8c065a9dcfa94377
+ldaddab                cases=225   hash=8c065a9dcfa94377
+ldaddab rt=xzr         cases=225   hash=64c08dbecd9b2129
+ldaddab rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldaddab rn=sp          cases=225   hash=8c065a9dcfa94377
+ldaddalb               cases=225   hash=8c065a9dcfa94377
+ldaddalb rt=xzr        cases=225   hash=64c08dbecd9b2129
+ldaddalb rs=xzr        cases=225   hash=2d0a6ec7babd10e4
+ldaddalb rn=sp         cases=225   hash=8c065a9dcfa94377
+ldaddh                 cases=225   hash=8e37a9d5694884ef
+ldaddh rt=xzr          cases=225   hash=02ac7aeecfbee911
+ldaddh rs=xzr          cases=225   hash=99f87a7e7bf5fcfc
+ldaddh rn=sp           cases=225   hash=8e37a9d5694884ef
+ldaddlh                cases=225   hash=8e37a9d5694884ef
+ldaddlh rt=xzr         cases=225   hash=02ac7aeecfbee911
+ldaddlh rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldaddlh rn=sp          cases=225   hash=8e37a9d5694884ef
+ldaddah                cases=225   hash=8e37a9d5694884ef
+ldaddah rt=xzr         cases=225   hash=02ac7aeecfbee911
+ldaddah rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldaddah rn=sp          cases=225   hash=8e37a9d5694884ef
+ldaddalh               cases=225   hash=8e37a9d5694884ef
+ldaddalh rt=xzr        cases=225   hash=02ac7aeecfbee911
+ldaddalh rs=xzr        cases=225   hash=99f87a7e7bf5fcfc
+ldaddalh rn=sp         cases=225   hash=8e37a9d5694884ef
+ldaddw                 cases=225   hash=f04fc8a776c7c25c
+ldaddw rt=xzr          cases=225   hash=7b439cefc12ce610
+ldaddw rs=xzr          cases=225   hash=5791b54f46fc36a6
+ldaddw rn=sp           cases=225   hash=f04fc8a776c7c25c
+ldaddlw                cases=225   hash=f04fc8a776c7c25c
+ldaddlw rt=xzr         cases=225   hash=7b439cefc12ce610
+ldaddlw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldaddlw rn=sp          cases=225   hash=f04fc8a776c7c25c
+ldaddaw                cases=225   hash=f04fc8a776c7c25c
+ldaddaw rt=xzr         cases=225   hash=7b439cefc12ce610
+ldaddaw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldaddaw rn=sp          cases=225   hash=f04fc8a776c7c25c
+ldaddalw               cases=225   hash=f04fc8a776c7c25c
+ldaddalw rt=xzr        cases=225   hash=7b439cefc12ce610
+ldaddalw rs=xzr        cases=225   hash=5791b54f46fc36a6
+ldaddalw rn=sp         cases=225   hash=f04fc8a776c7c25c
+ldaddx                 cases=225   hash=1659ba5f2caf9f4c
+ldaddx rt=xzr          cases=225   hash=ee6a8dc487088ba0
+ldaddx rs=xzr          cases=225   hash=2c722bcda3ae5cde
+ldaddx rn=sp           cases=225   hash=1659ba5f2caf9f4c
+ldaddlx                cases=225   hash=1659ba5f2caf9f4c
+ldaddlx rt=xzr         cases=225   hash=ee6a8dc487088ba0
+ldaddlx rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldaddlx rn=sp          cases=225   hash=1659ba5f2caf9f4c
+ldaddax                cases=225   hash=1659ba5f2caf9f4c
+ldaddax rt=xzr         cases=225   hash=ee6a8dc487088ba0
+ldaddax rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldaddax rn=sp          cases=225   hash=1659ba5f2caf9f4c
+ldaddalx               cases=225   hash=1659ba5f2caf9f4c
+ldaddalx rt=xzr        cases=225   hash=ee6a8dc487088ba0
+ldaddalx rs=xzr        cases=225   hash=2c722bcda3ae5cde
+ldaddalx rn=sp         cases=225   hash=1659ba5f2caf9f4c
+ldclrb                 cases=225   hash=9878f5d74478a32d
+ldclrb rt=xzr          cases=225   hash=4d1042966b6f8b73
+ldclrb rs=xzr          cases=225   hash=2d0a6ec7babd10e4
+ldclrb rn=sp           cases=225   hash=9878f5d74478a32d
+ldclrlb                cases=225   hash=9878f5d74478a32d
+ldclrlb rt=xzr         cases=225   hash=4d1042966b6f8b73
+ldclrlb rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldclrlb rn=sp          cases=225   hash=9878f5d74478a32d
+ldclrab                cases=225   hash=9878f5d74478a32d
+ldclrab rt=xzr         cases=225   hash=4d1042966b6f8b73
+ldclrab rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldclrab rn=sp          cases=225   hash=9878f5d74478a32d
+ldclralb               cases=225   hash=9878f5d74478a32d
+ldclralb rt=xzr        cases=225   hash=4d1042966b6f8b73
+ldclralb rs=xzr        cases=225   hash=2d0a6ec7babd10e4
+ldclralb rn=sp         cases=225   hash=9878f5d74478a32d
+ldclrh                 cases=225   hash=3eea1c03648200f5
+ldclrh rt=xzr          cases=225   hash=b1a1f95ab80370a7
+ldclrh rs=xzr          cases=225   hash=99f87a7e7bf5fcfc
+ldclrh rn=sp           cases=225   hash=3eea1c03648200f5
+ldclrlh                cases=225   hash=3eea1c03648200f5
+ldclrlh rt=xzr         cases=225   hash=b1a1f95ab80370a7
+ldclrlh rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldclrlh rn=sp          cases=225   hash=3eea1c03648200f5
+ldclrah                cases=225   hash=3eea1c03648200f5
+ldclrah rt=xzr         cases=225   hash=b1a1f95ab80370a7
+ldclrah rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldclrah rn=sp          cases=225   hash=3eea1c03648200f5
+ldclralh               cases=225   hash=3eea1c03648200f5
+ldclralh rt=xzr        cases=225   hash=b1a1f95ab80370a7
+ldclralh rs=xzr        cases=225   hash=99f87a7e7bf5fcfc
+ldclralh rn=sp         cases=225   hash=3eea1c03648200f5
+ldclrw                 cases=225   hash=fc6730c5f2ae94b5
+ldclrw rt=xzr          cases=225   hash=929cc1fc0771ce0d
+ldclrw rs=xzr          cases=225   hash=5791b54f46fc36a6
+ldclrw rn=sp           cases=225   hash=fc6730c5f2ae94b5
+ldclrlw                cases=225   hash=fc6730c5f2ae94b5
+ldclrlw rt=xzr         cases=225   hash=929cc1fc0771ce0d
+ldclrlw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldclrlw rn=sp          cases=225   hash=fc6730c5f2ae94b5
+ldclraw                cases=225   hash=fc6730c5f2ae94b5
+ldclraw rt=xzr         cases=225   hash=929cc1fc0771ce0d
+ldclraw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldclraw rn=sp          cases=225   hash=fc6730c5f2ae94b5
+ldclralw               cases=225   hash=fc6730c5f2ae94b5
+ldclralw rt=xzr        cases=225   hash=929cc1fc0771ce0d
+ldclralw rs=xzr        cases=225   hash=5791b54f46fc36a6
+ldclralw rn=sp         cases=225   hash=fc6730c5f2ae94b5
+ldclrx                 cases=225   hash=743626b7a1083255
+ldclrx rt=xzr          cases=225   hash=17b6cdc5acee8dad
+ldclrx rs=xzr          cases=225   hash=2c722bcda3ae5cde
+ldclrx rn=sp           cases=225   hash=743626b7a1083255
+ldclrlx                cases=225   hash=743626b7a1083255
+ldclrlx rt=xzr         cases=225   hash=17b6cdc5acee8dad
+ldclrlx rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldclrlx rn=sp          cases=225   hash=743626b7a1083255
+ldclrax                cases=225   hash=743626b7a1083255
+ldclrax rt=xzr         cases=225   hash=17b6cdc5acee8dad
+ldclrax rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldclrax rn=sp          cases=225   hash=743626b7a1083255
+ldclralx               cases=225   hash=743626b7a1083255
+ldclralx rt=xzr        cases=225   hash=17b6cdc5acee8dad
+ldclralx rs=xzr        cases=225   hash=2c722bcda3ae5cde
+ldclralx rn=sp         cases=225   hash=743626b7a1083255
+ldeorb                 cases=225   hash=9a65d29e893ae16d
+ldeorb rt=xzr          cases=225   hash=131fdf45a79433cb
+ldeorb rs=xzr          cases=225   hash=2d0a6ec7babd10e4
+ldeorb rn=sp           cases=225   hash=9a65d29e893ae16d
+ldeorlb                cases=225   hash=9a65d29e893ae16d
+ldeorlb rt=xzr         cases=225   hash=131fdf45a79433cb
+ldeorlb rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldeorlb rn=sp          cases=225   hash=9a65d29e893ae16d
+ldeorab                cases=225   hash=9a65d29e893ae16d
+ldeorab rt=xzr         cases=225   hash=131fdf45a79433cb
+ldeorab rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldeorab rn=sp          cases=225   hash=9a65d29e893ae16d
+ldeoralb               cases=225   hash=9a65d29e893ae16d
+ldeoralb rt=xzr        cases=225   hash=131fdf45a79433cb
+ldeoralb rs=xzr        cases=225   hash=2d0a6ec7babd10e4
+ldeoralb rn=sp         cases=225   hash=9a65d29e893ae16d
+ldeorh                 cases=225   hash=15597d43818c4551
+ldeorh rt=xzr          cases=225   hash=bdc723aa068cafb3
+ldeorh rs=xzr          cases=225   hash=99f87a7e7bf5fcfc
+ldeorh rn=sp           cases=225   hash=15597d43818c4551
+ldeorlh                cases=225   hash=15597d43818c4551
+ldeorlh rt=xzr         cases=225   hash=bdc723aa068cafb3
+ldeorlh rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldeorlh rn=sp          cases=225   hash=15597d43818c4551
+ldeorah                cases=225   hash=15597d43818c4551
+ldeorah rt=xzr         cases=225   hash=bdc723aa068cafb3
+ldeorah rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldeorah rn=sp          cases=225   hash=15597d43818c4551
+ldeoralh               cases=225   hash=15597d43818c4551
+ldeoralh rt=xzr        cases=225   hash=bdc723aa068cafb3
+ldeoralh rs=xzr        cases=225   hash=99f87a7e7bf5fcfc
+ldeoralh rn=sp         cases=225   hash=15597d43818c4551
+ldeorw                 cases=225   hash=ebc3b5fabd4fab15
+ldeorw rt=xzr          cases=225   hash=f766f4d3ff3447e9
+ldeorw rs=xzr          cases=225   hash=5791b54f46fc36a6
+ldeorw rn=sp           cases=225   hash=ebc3b5fabd4fab15
+ldeorlw                cases=225   hash=ebc3b5fabd4fab15
+ldeorlw rt=xzr         cases=225   hash=f766f4d3ff3447e9
+ldeorlw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldeorlw rn=sp          cases=225   hash=ebc3b5fabd4fab15
+ldeoraw                cases=225   hash=ebc3b5fabd4fab15
+ldeoraw rt=xzr         cases=225   hash=f766f4d3ff3447e9
+ldeoraw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldeoraw rn=sp          cases=225   hash=ebc3b5fabd4fab15
+ldeoralw               cases=225   hash=ebc3b5fabd4fab15
+ldeoralw rt=xzr        cases=225   hash=f766f4d3ff3447e9
+ldeoralw rs=xzr        cases=225   hash=5791b54f46fc36a6
+ldeoralw rn=sp         cases=225   hash=ebc3b5fabd4fab15
+ldeorx                 cases=225   hash=a97695458b564df5
+ldeorx rt=xzr          cases=225   hash=77619028560218c9
+ldeorx rs=xzr          cases=225   hash=2c722bcda3ae5cde
+ldeorx rn=sp           cases=225   hash=a97695458b564df5
+ldeorlx                cases=225   hash=a97695458b564df5
+ldeorlx rt=xzr         cases=225   hash=77619028560218c9
+ldeorlx rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldeorlx rn=sp          cases=225   hash=a97695458b564df5
+ldeorax                cases=225   hash=a97695458b564df5
+ldeorax rt=xzr         cases=225   hash=77619028560218c9
+ldeorax rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldeorax rn=sp          cases=225   hash=a97695458b564df5
+ldeoralx               cases=225   hash=a97695458b564df5
+ldeoralx rt=xzr        cases=225   hash=77619028560218c9
+ldeoralx rs=xzr        cases=225   hash=2c722bcda3ae5cde
+ldeoralx rn=sp         cases=225   hash=a97695458b564df5
+ldsetb                 cases=225   hash=27246f24a7980064
+ldsetb rt=xzr          cases=225   hash=a1ad162836f1b9a2
+ldsetb rs=xzr          cases=225   hash=2d0a6ec7babd10e4
+ldsetb rn=sp           cases=225   hash=27246f24a7980064
+ldsetlb                cases=225   hash=27246f24a7980064
+ldsetlb rt=xzr         cases=225   hash=a1ad162836f1b9a2
+ldsetlb rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldsetlb rn=sp          cases=225   hash=27246f24a7980064
+ldsetab                cases=225   hash=27246f24a7980064
+ldsetab rt=xzr         cases=225   hash=a1ad162836f1b9a2
+ldsetab rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldsetab rn=sp          cases=225   hash=27246f24a7980064
+ldsetalb               cases=225   hash=27246f24a7980064
+ldsetalb rt=xzr        cases=225   hash=a1ad162836f1b9a2
+ldsetalb rs=xzr        cases=225   hash=2d0a6ec7babd10e4
+ldsetalb rn=sp         cases=225   hash=27246f24a7980064
+ldseth                 cases=225   hash=793d18039d4f6688
+ldseth rt=xzr          cases=225   hash=baf3569fab29d92e
+ldseth rs=xzr          cases=225   hash=99f87a7e7bf5fcfc
+ldseth rn=sp           cases=225   hash=793d18039d4f6688
+ldsetlh                cases=225   hash=793d18039d4f6688
+ldsetlh rt=xzr         cases=225   hash=baf3569fab29d92e
+ldsetlh rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldsetlh rn=sp          cases=225   hash=793d18039d4f6688
+ldsetah                cases=225   hash=793d18039d4f6688
+ldsetah rt=xzr         cases=225   hash=baf3569fab29d92e
+ldsetah rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldsetah rn=sp          cases=225   hash=793d18039d4f6688
+ldsetalh               cases=225   hash=793d18039d4f6688
+ldsetalh rt=xzr        cases=225   hash=baf3569fab29d92e
+ldsetalh rs=xzr        cases=225   hash=99f87a7e7bf5fcfc
+ldsetalh rn=sp         cases=225   hash=793d18039d4f6688
+ldsetw                 cases=225   hash=63788825f0f49d4a
+ldsetw rt=xzr          cases=225   hash=07328057c551e532
+ldsetw rs=xzr          cases=225   hash=5791b54f46fc36a6
+ldsetw rn=sp           cases=225   hash=63788825f0f49d4a
+ldsetlw                cases=225   hash=63788825f0f49d4a
+ldsetlw rt=xzr         cases=225   hash=07328057c551e532
+ldsetlw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldsetlw rn=sp          cases=225   hash=63788825f0f49d4a
+ldsetaw                cases=225   hash=63788825f0f49d4a
+ldsetaw rt=xzr         cases=225   hash=07328057c551e532
+ldsetaw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldsetaw rn=sp          cases=225   hash=63788825f0f49d4a
+ldsetalw               cases=225   hash=63788825f0f49d4a
+ldsetalw rt=xzr        cases=225   hash=07328057c551e532
+ldsetalw rs=xzr        cases=225   hash=5791b54f46fc36a6
+ldsetalw rn=sp         cases=225   hash=63788825f0f49d4a
+ldsetx                 cases=225   hash=d4460aabdfd4a4d2
+ldsetx rt=xzr          cases=225   hash=444d047c6b014a02
+ldsetx rs=xzr          cases=225   hash=2c722bcda3ae5cde
+ldsetx rn=sp           cases=225   hash=d4460aabdfd4a4d2
+ldsetlx                cases=225   hash=d4460aabdfd4a4d2
+ldsetlx rt=xzr         cases=225   hash=444d047c6b014a02
+ldsetlx rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldsetlx rn=sp          cases=225   hash=d4460aabdfd4a4d2
+ldsetax                cases=225   hash=d4460aabdfd4a4d2
+ldsetax rt=xzr         cases=225   hash=444d047c6b014a02
+ldsetax rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldsetax rn=sp          cases=225   hash=d4460aabdfd4a4d2
+ldsetalx               cases=225   hash=d4460aabdfd4a4d2
+ldsetalx rt=xzr        cases=225   hash=444d047c6b014a02
+ldsetalx rs=xzr        cases=225   hash=2c722bcda3ae5cde
+ldsetalx rn=sp         cases=225   hash=d4460aabdfd4a4d2
+ldsmaxb                cases=225   hash=0931a00b7596386c
+ldsmaxb rt=xzr         cases=225   hash=ed405f5e03d031fa
+ldsmaxb rs=xzr         cases=225   hash=411b77be56dac183
+ldsmaxb rn=sp          cases=225   hash=0931a00b7596386c
+ldsmaxlb               cases=225   hash=0931a00b7596386c
+ldsmaxlb rt=xzr        cases=225   hash=ed405f5e03d031fa
+ldsmaxlb rs=xzr        cases=225   hash=411b77be56dac183
+ldsmaxlb rn=sp         cases=225   hash=0931a00b7596386c
+ldsmaxab               cases=225   hash=0931a00b7596386c
+ldsmaxab rt=xzr        cases=225   hash=ed405f5e03d031fa
+ldsmaxab rs=xzr        cases=225   hash=411b77be56dac183
+ldsmaxab rn=sp         cases=225   hash=0931a00b7596386c
+ldsmaxalb              cases=225   hash=0931a00b7596386c
+ldsmaxalb rt=xzr       cases=225   hash=ed405f5e03d031fa
+ldsmaxalb rs=xzr       cases=225   hash=411b77be56dac183
+ldsmaxalb rn=sp        cases=225   hash=0931a00b7596386c
+ldsmaxh                cases=225   hash=1ba0da763c0debc4
+ldsmaxh rt=xzr         cases=225   hash=3411084561f641aa
+ldsmaxh rs=xzr         cases=225   hash=8fe89859dbbe4d6c
+ldsmaxh rn=sp          cases=225   hash=1ba0da763c0debc4
+ldsmaxlh               cases=225   hash=1ba0da763c0debc4
+ldsmaxlh rt=xzr        cases=225   hash=3411084561f641aa
+ldsmaxlh rs=xzr        cases=225   hash=8fe89859dbbe4d6c
+ldsmaxlh rn=sp         cases=225   hash=1ba0da763c0debc4
+ldsmaxah               cases=225   hash=1ba0da763c0debc4
+ldsmaxah rt=xzr        cases=225   hash=3411084561f641aa
+ldsmaxah rs=xzr        cases=225   hash=8fe89859dbbe4d6c
+ldsmaxah rn=sp         cases=225   hash=1ba0da763c0debc4
+ldsmaxalh              cases=225   hash=1ba0da763c0debc4
+ldsmaxalh rt=xzr       cases=225   hash=3411084561f641aa
+ldsmaxalh rs=xzr       cases=225   hash=8fe89859dbbe4d6c
+ldsmaxalh rn=sp        cases=225   hash=1ba0da763c0debc4
+ldsmaxw                cases=225   hash=76ed91bec8f6069e
+ldsmaxw rt=xzr         cases=225   hash=3282a8ceb4b07afa
+ldsmaxw rs=xzr         cases=225   hash=76fef566c7bde32a
+ldsmaxw rn=sp          cases=225   hash=76ed91bec8f6069e
+ldsmaxlw               cases=225   hash=76ed91bec8f6069e
+ldsmaxlw rt=xzr        cases=225   hash=3282a8ceb4b07afa
+ldsmaxlw rs=xzr        cases=225   hash=76fef566c7bde32a
+ldsmaxlw rn=sp         cases=225   hash=76ed91bec8f6069e
+ldsmaxaw               cases=225   hash=76ed91bec8f6069e
+ldsmaxaw rt=xzr        cases=225   hash=3282a8ceb4b07afa
+ldsmaxaw rs=xzr        cases=225   hash=76fef566c7bde32a
+ldsmaxaw rn=sp         cases=225   hash=76ed91bec8f6069e
+ldsmaxalw              cases=225   hash=76ed91bec8f6069e
+ldsmaxalw rt=xzr       cases=225   hash=3282a8ceb4b07afa
+ldsmaxalw rs=xzr       cases=225   hash=76fef566c7bde32a
+ldsmaxalw rn=sp        cases=225   hash=76ed91bec8f6069e
+ldsmaxx                cases=225   hash=05daaec37edfe962
+ldsmaxx rt=xzr         cases=225   hash=e29bc3df06952cc6
+ldsmaxx rs=xzr         cases=225   hash=6616da16dd7b7206
+ldsmaxx rn=sp          cases=225   hash=05daaec37edfe962
+ldsmaxlx               cases=225   hash=05daaec37edfe962
+ldsmaxlx rt=xzr        cases=225   hash=e29bc3df06952cc6
+ldsmaxlx rs=xzr        cases=225   hash=6616da16dd7b7206
+ldsmaxlx rn=sp         cases=225   hash=05daaec37edfe962
+ldsmaxax               cases=225   hash=05daaec37edfe962
+ldsmaxax rt=xzr        cases=225   hash=e29bc3df06952cc6
+ldsmaxax rs=xzr        cases=225   hash=6616da16dd7b7206
+ldsmaxax rn=sp         cases=225   hash=05daaec37edfe962
+ldsmaxalx              cases=225   hash=05daaec37edfe962
+ldsmaxalx rt=xzr       cases=225   hash=e29bc3df06952cc6
+ldsmaxalx rs=xzr       cases=225   hash=6616da16dd7b7206
+ldsmaxalx rn=sp        cases=225   hash=05daaec37edfe962
+ldsminb                cases=225   hash=48797fdb537758c4
+ldsminb rt=xzr         cases=225   hash=330ccd49ae7d4002
+ldsminb rs=xzr         cases=225   hash=3b05b83e92135aea
+ldsminb rn=sp          cases=225   hash=48797fdb537758c4
+ldsminlb               cases=225   hash=48797fdb537758c4
+ldsminlb rt=xzr        cases=225   hash=330ccd49ae7d4002
+ldsminlb rs=xzr        cases=225   hash=3b05b83e92135aea
+ldsminlb rn=sp         cases=225   hash=48797fdb537758c4
+ldsminab               cases=225   hash=48797fdb537758c4
+ldsminab rt=xzr        cases=225   hash=330ccd49ae7d4002
+ldsminab rs=xzr        cases=225   hash=3b05b83e92135aea
+ldsminab rn=sp         cases=225   hash=48797fdb537758c4
+ldsminalb              cases=225   hash=48797fdb537758c4
+ldsminalb rt=xzr       cases=225   hash=330ccd49ae7d4002
+ldsminalb rs=xzr       cases=225   hash=3b05b83e92135aea
+ldsminalb rn=sp        cases=225   hash=48797fdb537758c4
+ldsminh                cases=225   hash=348f868d243c7c8c
+ldsminh rt=xzr         cases=225   hash=f26024fe71b6ca6e
+ldsminh rs=xzr         cases=225   hash=4d211345d573843d
+ldsminh rn=sp          cases=225   hash=348f868d243c7c8c
+ldsminlh               cases=225   hash=348f868d243c7c8c
+ldsminlh rt=xzr        cases=225   hash=f26024fe71b6ca6e
+ldsminlh rs=xzr        cases=225   hash=4d211345d573843d
+ldsminlh rn=sp         cases=225   hash=348f868d243c7c8c
+ldsminah               cases=225   hash=348f868d243c7c8c
+ldsminah rt=xzr        cases=225   hash=f26024fe71b6ca6e
+ldsminah rs=xzr        cases=225   hash=4d211345d573843d
+ldsminah rn=sp         cases=225   hash=348f868d243c7c8c
+ldsminalh              cases=225   hash=348f868d243c7c8c
+ldsminalh rt=xzr       cases=225   hash=f26024fe71b6ca6e
+ldsminalh rs=xzr       cases=225   hash=4d211345d573843d
+ldsminalh rn=sp        cases=225   hash=348f868d243c7c8c
+ldsminw                cases=225   hash=90b77df75f122f4a
+ldsminw rt=xzr         cases=225   hash=6197319d0c068296
+ldsminw rs=xzr         cases=225   hash=0926c44cf27b6d11
+ldsminw rn=sp          cases=225   hash=90b77df75f122f4a
+ldsminlw               cases=225   hash=90b77df75f122f4a
+ldsminlw rt=xzr        cases=225   hash=6197319d0c068296
+ldsminlw rs=xzr        cases=225   hash=0926c44cf27b6d11
+ldsminlw rn=sp         cases=225   hash=90b77df75f122f4a
+ldsminaw               cases=225   hash=90b77df75f122f4a
+ldsminaw rt=xzr        cases=225   hash=6197319d0c068296
+ldsminaw rs=xzr        cases=225   hash=0926c44cf27b6d11
+ldsminaw rn=sp         cases=225   hash=90b77df75f122f4a
+ldsminalw              cases=225   hash=90b77df75f122f4a
+ldsminalw rt=xzr       cases=225   hash=6197319d0c068296
+ldsminalw rs=xzr       cases=225   hash=0926c44cf27b6d11
+ldsminalw rn=sp        cases=225   hash=90b77df75f122f4a
+ldsminx                cases=225   hash=4a2d5af87a32ccee
+ldsminx rt=xzr         cases=225   hash=ce466123bd27da12
+ldsminx rs=xzr         cases=225   hash=28ad4d08d149c43d
+ldsminx rn=sp          cases=225   hash=4a2d5af87a32ccee
+ldsminlx               cases=225   hash=4a2d5af87a32ccee
+ldsminlx rt=xzr        cases=225   hash=ce466123bd27da12
+ldsminlx rs=xzr        cases=225   hash=28ad4d08d149c43d
+ldsminlx rn=sp         cases=225   hash=4a2d5af87a32ccee
+ldsminax               cases=225   hash=4a2d5af87a32ccee
+ldsminax rt=xzr        cases=225   hash=ce466123bd27da12
+ldsminax rs=xzr        cases=225   hash=28ad4d08d149c43d
+ldsminax rn=sp         cases=225   hash=4a2d5af87a32ccee
+ldsminalx              cases=225   hash=4a2d5af87a32ccee
+ldsminalx rt=xzr       cases=225   hash=ce466123bd27da12
+ldsminalx rs=xzr       cases=225   hash=28ad4d08d149c43d
+ldsminalx rn=sp        cases=225   hash=4a2d5af87a32ccee
+ldumaxb                cases=225   hash=70f45e948b1cf058
+ldumaxb rt=xzr         cases=225   hash=77e0f2959e7d3556
+ldumaxb rs=xzr         cases=225   hash=2d0a6ec7babd10e4
+ldumaxb rn=sp          cases=225   hash=70f45e948b1cf058
+ldumaxlb               cases=225   hash=70f45e948b1cf058
+ldumaxlb rt=xzr        cases=225   hash=77e0f2959e7d3556
+ldumaxlb rs=xzr        cases=225   hash=2d0a6ec7babd10e4
+ldumaxlb rn=sp         cases=225   hash=70f45e948b1cf058
+ldumaxab               cases=225   hash=70f45e948b1cf058
+ldumaxab rt=xzr        cases=225   hash=77e0f2959e7d3556
+ldumaxab rs=xzr        cases=225   hash=2d0a6ec7babd10e4
+ldumaxab rn=sp         cases=225   hash=70f45e948b1cf058
+ldumaxalb              cases=225   hash=70f45e948b1cf058
+ldumaxalb rt=xzr       cases=225   hash=77e0f2959e7d3556
+ldumaxalb rs=xzr       cases=225   hash=2d0a6ec7babd10e4
+ldumaxalb rn=sp        cases=225   hash=70f45e948b1cf058
+ldumaxh                cases=225   hash=6cab5f11a32eeab4
+ldumaxh rt=xzr         cases=225   hash=a56b97e04bbbc136
+ldumaxh rs=xzr         cases=225   hash=99f87a7e7bf5fcfc
+ldumaxh rn=sp          cases=225   hash=6cab5f11a32eeab4
+ldumaxlh               cases=225   hash=6cab5f11a32eeab4
+ldumaxlh rt=xzr        cases=225   hash=a56b97e04bbbc136
+ldumaxlh rs=xzr        cases=225   hash=99f87a7e7bf5fcfc
+ldumaxlh rn=sp         cases=225   hash=6cab5f11a32eeab4
+ldumaxah               cases=225   hash=6cab5f11a32eeab4
+ldumaxah rt=xzr        cases=225   hash=a56b97e04bbbc136
+ldumaxah rs=xzr        cases=225   hash=99f87a7e7bf5fcfc
+ldumaxah rn=sp         cases=225   hash=6cab5f11a32eeab4
+ldumaxalh              cases=225   hash=6cab5f11a32eeab4
+ldumaxalh rt=xzr       cases=225   hash=a56b97e04bbbc136
+ldumaxalh rs=xzr       cases=225   hash=99f87a7e7bf5fcfc
+ldumaxalh rn=sp        cases=225   hash=6cab5f11a32eeab4
+ldumaxw                cases=225   hash=009f355cabc02582
+ldumaxw rt=xzr         cases=225   hash=02407b500bb92506
+ldumaxw rs=xzr         cases=225   hash=5791b54f46fc36a6
+ldumaxw rn=sp          cases=225   hash=009f355cabc02582
+ldumaxlw               cases=225   hash=009f355cabc02582
+ldumaxlw rt=xzr        cases=225   hash=02407b500bb92506
+ldumaxlw rs=xzr        cases=225   hash=5791b54f46fc36a6
+ldumaxlw rn=sp         cases=225   hash=009f355cabc02582
+ldumaxaw               cases=225   hash=009f355cabc02582
+ldumaxaw rt=xzr        cases=225   hash=02407b500bb92506
+ldumaxaw rs=xzr        cases=225   hash=5791b54f46fc36a6
+ldumaxaw rn=sp         cases=225   hash=009f355cabc02582
+ldumaxalw              cases=225   hash=009f355cabc02582
+ldumaxalw rt=xzr       cases=225   hash=02407b500bb92506
+ldumaxalw rs=xzr       cases=225   hash=5791b54f46fc36a6
+ldumaxalw rn=sp        cases=225   hash=009f355cabc02582
+ldumaxx                cases=225   hash=275b962614f33d0e
+ldumaxx rt=xzr         cases=225   hash=59d09d83e18417f2
+ldumaxx rs=xzr         cases=225   hash=2c722bcda3ae5cde
+ldumaxx rn=sp          cases=225   hash=275b962614f33d0e
+ldumaxlx               cases=225   hash=275b962614f33d0e
+ldumaxlx rt=xzr        cases=225   hash=59d09d83e18417f2
+ldumaxlx rs=xzr        cases=225   hash=2c722bcda3ae5cde
+ldumaxlx rn=sp         cases=225   hash=275b962614f33d0e
+ldumaxax               cases=225   hash=275b962614f33d0e
+ldumaxax rt=xzr        cases=225   hash=59d09d83e18417f2
+ldumaxax rs=xzr        cases=225   hash=2c722bcda3ae5cde
+ldumaxax rn=sp         cases=225   hash=275b962614f33d0e
+ldumaxalx              cases=225   hash=275b962614f33d0e
+ldumaxalx rt=xzr       cases=225   hash=59d09d83e18417f2
+ldumaxalx rs=xzr       cases=225   hash=2c722bcda3ae5cde
+ldumaxalx rn=sp        cases=225   hash=275b962614f33d0e
+lduminb                cases=225   hash=9e9552c8c7679730
+lduminb rt=xzr         cases=225   hash=c82b6a87e0108506
+lduminb rs=xzr         cases=225   hash=c52961ef17e60565
+lduminb rn=sp          cases=225   hash=9e9552c8c7679730
+lduminlb               cases=225   hash=9e9552c8c7679730
+lduminlb rt=xzr        cases=225   hash=c82b6a87e0108506
+lduminlb rs=xzr        cases=225   hash=c52961ef17e60565
+lduminlb rn=sp         cases=225   hash=9e9552c8c7679730
+lduminab               cases=225   hash=9e9552c8c7679730
+lduminab rt=xzr        cases=225   hash=c82b6a87e0108506
+lduminab rs=xzr        cases=225   hash=c52961ef17e60565
+lduminab rn=sp         cases=225   hash=9e9552c8c7679730
+lduminalb              cases=225   hash=9e9552c8c7679730
+lduminalb rt=xzr       cases=225   hash=c82b6a87e0108506
+lduminalb rs=xzr       cases=225   hash=c52961ef17e60565
+lduminalb rn=sp        cases=225   hash=9e9552c8c7679730
+lduminh                cases=225   hash=60be9af3c350a2f0
+lduminh rt=xzr         cases=225   hash=0d99f983bdcfe746
+lduminh rs=xzr         cases=225   hash=c51976461ebf091d
+lduminh rn=sp          cases=225   hash=60be9af3c350a2f0
+lduminlh               cases=225   hash=60be9af3c350a2f0
+lduminlh rt=xzr        cases=225   hash=0d99f983bdcfe746
+lduminlh rs=xzr        cases=225   hash=c51976461ebf091d
+lduminlh rn=sp         cases=225   hash=60be9af3c350a2f0
+lduminah               cases=225   hash=60be9af3c350a2f0
+lduminah rt=xzr        cases=225   hash=0d99f983bdcfe746
+lduminah rs=xzr        cases=225   hash=c51976461ebf091d
+lduminah rn=sp         cases=225   hash=60be9af3c350a2f0
+lduminalh              cases=225   hash=60be9af3c350a2f0
+lduminalh rt=xzr       cases=225   hash=0d99f983bdcfe746
+lduminalh rs=xzr       cases=225   hash=c51976461ebf091d
+lduminalh rn=sp        cases=225   hash=60be9af3c350a2f0
+lduminw                cases=225   hash=cf79a2100666a1be
+lduminw rt=xzr         cases=225   hash=a5c9938c3336d4fa
+lduminw rs=xzr         cases=225   hash=bb1196a61193ab85
+lduminw rn=sp          cases=225   hash=cf79a2100666a1be
+lduminlw               cases=225   hash=cf79a2100666a1be
+lduminlw rt=xzr        cases=225   hash=a5c9938c3336d4fa
+lduminlw rs=xzr        cases=225   hash=bb1196a61193ab85
+lduminlw rn=sp         cases=225   hash=cf79a2100666a1be
+lduminaw               cases=225   hash=cf79a2100666a1be
+lduminaw rt=xzr        cases=225   hash=a5c9938c3336d4fa
+lduminaw rs=xzr        cases=225   hash=bb1196a61193ab85
+lduminaw rn=sp         cases=225   hash=cf79a2100666a1be
+lduminalw              cases=225   hash=cf79a2100666a1be
+lduminalw rt=xzr       cases=225   hash=a5c9938c3336d4fa
+lduminalw rs=xzr       cases=225   hash=bb1196a61193ab85
+lduminalw rn=sp        cases=225   hash=cf79a2100666a1be
+lduminx                cases=225   hash=52342e6abf266c92
+lduminx rt=xzr         cases=225   hash=143729c9a418c166
+lduminx rs=xzr         cases=225   hash=7d5b7df39fd3d365
+lduminx rn=sp          cases=225   hash=52342e6abf266c92
+lduminlx               cases=225   hash=52342e6abf266c92
+lduminlx rt=xzr        cases=225   hash=143729c9a418c166
+lduminlx rs=xzr        cases=225   hash=7d5b7df39fd3d365
+lduminlx rn=sp         cases=225   hash=52342e6abf266c92
+lduminax               cases=225   hash=52342e6abf266c92
+lduminax rt=xzr        cases=225   hash=143729c9a418c166
+lduminax rs=xzr        cases=225   hash=7d5b7df39fd3d365
+lduminax rn=sp         cases=225   hash=52342e6abf266c92
+lduminalx              cases=225   hash=52342e6abf266c92
+lduminalx rt=xzr       cases=225   hash=143729c9a418c166
+lduminalx rs=xzr       cases=225   hash=7d5b7df39fd3d365
+lduminalx rn=sp        cases=225   hash=52342e6abf266c92
+swpb                   cases=225   hash=0db0c844a4556fdc
+swpb rt=xzr            cases=225   hash=e9ad7675291f8952
+swpb rs=xzr            cases=225   hash=c52961ef17e60565
+swpb rn=sp             cases=225   hash=0db0c844a4556fdc
+swplb                  cases=225   hash=0db0c844a4556fdc
+swplb rt=xzr           cases=225   hash=e9ad7675291f8952
+swplb rs=xzr           cases=225   hash=c52961ef17e60565
+swplb rn=sp            cases=225   hash=0db0c844a4556fdc
+swpab                  cases=225   hash=0db0c844a4556fdc
+swpab rt=xzr           cases=225   hash=e9ad7675291f8952
+swpab rs=xzr           cases=225   hash=c52961ef17e60565
+swpab rn=sp            cases=225   hash=0db0c844a4556fdc
+swpalb                 cases=225   hash=0db0c844a4556fdc
+swpalb rt=xzr          cases=225   hash=e9ad7675291f8952
+swpalb rs=xzr          cases=225   hash=c52961ef17e60565
+swpalb rn=sp           cases=225   hash=0db0c844a4556fdc
+swph                   cases=225   hash=6dfaf9af354bcbc8
+swph rt=xzr            cases=225   hash=9705020e87306882
+swph rs=xzr            cases=225   hash=c51976461ebf091d
+swph rn=sp             cases=225   hash=6dfaf9af354bcbc8
+swplh                  cases=225   hash=6dfaf9af354bcbc8
+swplh rt=xzr           cases=225   hash=9705020e87306882
+swplh rs=xzr           cases=225   hash=c51976461ebf091d
+swplh rn=sp            cases=225   hash=6dfaf9af354bcbc8
+swpah                  cases=225   hash=6dfaf9af354bcbc8
+swpah rt=xzr           cases=225   hash=9705020e87306882
+swpah rs=xzr           cases=225   hash=c51976461ebf091d
+swpah rn=sp            cases=225   hash=6dfaf9af354bcbc8
+swpalh                 cases=225   hash=6dfaf9af354bcbc8
+swpalh rt=xzr          cases=225   hash=9705020e87306882
+swpalh rs=xzr          cases=225   hash=c51976461ebf091d
+swpalh rn=sp           cases=225   hash=6dfaf9af354bcbc8
+swpw                   cases=225   hash=517a4912aaa464f6
+swpw rt=xzr            cases=225   hash=606b16b1064c80ba
+swpw rs=xzr            cases=225   hash=bb1196a61193ab85
+swpw rn=sp             cases=225   hash=517a4912aaa464f6
+swplw                  cases=225   hash=517a4912aaa464f6
+swplw rt=xzr           cases=225   hash=606b16b1064c80ba
+swplw rs=xzr           cases=225   hash=bb1196a61193ab85
+swplw rn=sp            cases=225   hash=517a4912aaa464f6
+swpaw                  cases=225   hash=517a4912aaa464f6
+swpaw rt=xzr           cases=225   hash=606b16b1064c80ba
+swpaw rs=xzr           cases=225   hash=bb1196a61193ab85
+swpaw rn=sp            cases=225   hash=517a4912aaa464f6
+swpalw                 cases=225   hash=517a4912aaa464f6
+swpalw rt=xzr          cases=225   hash=606b16b1064c80ba
+swpalw rs=xzr          cases=225   hash=bb1196a61193ab85
+swpalw rn=sp           cases=225   hash=517a4912aaa464f6
+swpx                   cases=225   hash=109ff39d1af15bb6
+swpx rt=xzr            cases=225   hash=219678f4aa00e1ea
+swpx rs=xzr            cases=225   hash=7d5b7df39fd3d365
+swpx rn=sp             cases=225   hash=109ff39d1af15bb6
+swplx                  cases=225   hash=109ff39d1af15bb6
+swplx rt=xzr           cases=225   hash=219678f4aa00e1ea
+swplx rs=xzr           cases=225   hash=7d5b7df39fd3d365
+swplx rn=sp            cases=225   hash=109ff39d1af15bb6
+swpax                  cases=225   hash=109ff39d1af15bb6
+swpax rt=xzr           cases=225   hash=219678f4aa00e1ea
+swpax rs=xzr           cases=225   hash=7d5b7df39fd3d365
+swpax rn=sp            cases=225   hash=109ff39d1af15bb6
+swpalx                 cases=225   hash=109ff39d1af15bb6
+swpalx rt=xzr          cases=225   hash=219678f4aa00e1ea
+swpalx rs=xzr          cases=225   hash=7d5b7df39fd3d365
+swpalx rn=sp           cases=225   hash=109ff39d1af15bb6
+casb                   cases=90    hash=d5010e8831051f22
+casb rt=xzr            cases=90    hash=46596874eae9cd0f
+casb rn=sp             cases=90    hash=d5010e8831051f22
+caslb                  cases=90    hash=d5010e8831051f22
+caslb rt=xzr           cases=90    hash=46596874eae9cd0f
+caslb rn=sp            cases=90    hash=d5010e8831051f22
+casab                  cases=90    hash=d5010e8831051f22
+casab rt=xzr           cases=90    hash=46596874eae9cd0f
+casab rn=sp            cases=90    hash=d5010e8831051f22
+casalb                 cases=90    hash=d5010e8831051f22
+casalb rt=xzr          cases=90    hash=46596874eae9cd0f
+casalb rn=sp           cases=90    hash=d5010e8831051f22
+cash                   cases=90    hash=ae9a28dafcf6bddc
+cash rt=xzr            cases=90    hash=f0c4f526b020b415
+cash rn=sp             cases=90    hash=ae9a28dafcf6bddc
+caslh                  cases=90    hash=ae9a28dafcf6bddc
+caslh rt=xzr           cases=90    hash=f0c4f526b020b415
+caslh rn=sp            cases=90    hash=ae9a28dafcf6bddc
+casah                  cases=90    hash=ae9a28dafcf6bddc
+casah rt=xzr           cases=90    hash=f0c4f526b020b415
+casah rn=sp            cases=90    hash=ae9a28dafcf6bddc
+casalh                 cases=90    hash=ae9a28dafcf6bddc
+casalh rt=xzr          cases=90    hash=f0c4f526b020b415
+casalh rn=sp           cases=90    hash=ae9a28dafcf6bddc
+casw                   cases=90    hash=79a926a15c1d4e1c
+casw rt=xzr            cases=90    hash=8e09cb1bc054ffc9
+casw rn=sp             cases=90    hash=79a926a15c1d4e1c
+caslw                  cases=90    hash=79a926a15c1d4e1c
+caslw rt=xzr           cases=90    hash=8e09cb1bc054ffc9
+caslw rn=sp            cases=90    hash=79a926a15c1d4e1c
+casaw                  cases=90    hash=79a926a15c1d4e1c
+casaw rt=xzr           cases=90    hash=8e09cb1bc054ffc9
+casaw rn=sp            cases=90    hash=79a926a15c1d4e1c
+casalw                 cases=90    hash=79a926a15c1d4e1c
+casalw rt=xzr          cases=90    hash=8e09cb1bc054ffc9
+casalw rn=sp           cases=90    hash=79a926a15c1d4e1c
+casx                   cases=90    hash=2b979088d8219535
+casx rt=xzr            cases=90    hash=dd06772de5bd1c2a
+casx rn=sp             cases=90    hash=2b979088d8219535
+caslx                  cases=90    hash=2b979088d8219535
+caslx rt=xzr           cases=90    hash=dd06772de5bd1c2a
+caslx rn=sp            cases=90    hash=2b979088d8219535
+casax                  cases=90    hash=2b979088d8219535
+casax rt=xzr           cases=90    hash=dd06772de5bd1c2a
+casax rn=sp            cases=90    hash=2b979088d8219535
+casalx                 cases=90    hash=2b979088d8219535
+casalx rt=xzr          cases=90    hash=dd06772de5bd1c2a
+casalx rn=sp           cases=90    hash=2b979088d8219535
+caspw                  cases=360   hash=b30c138fa505e9b9
+casplw                 cases=360   hash=b30c138fa505e9b9
+caspaw                 cases=360   hash=b30c138fa505e9b9
+caspalw                cases=360   hash=b30c138fa505e9b9
+caspx                  cases=360   hash=e8726641a32e0b89
+casplx                 cases=360   hash=e8726641a32e0b89
+caspax                 cases=360   hash=e8726641a32e0b89
+caspalx                cases=360   hash=e8726641a32e0b89
+alias ldadd rs=2 rt=2 rn=0 cases=1920  hash=68586400ef62c6cd
+alias ldadd rs=2 rt=0 rn=0 cases=1920  hash=7b7cbc8ac64ad2c5
+alias ldadd rs=0 rt=4 rn=0 cases=1920  hash=9e4e899c9c968f8d
+alias ldadd rs=0 rt=0 rn=0 cases=1920  hash=45dbe42f998552f5
+alias ldadd rs=3 rt=2 rn=3 cases=1920  hash=205a83320b854445
+alias ldadd rs=2 rt=3 rn=3 cases=1920  hash=53321fd86b90fc15
+alias ldadd rs=30 rt=4 rn=0 cases=1920  hash=532b892a0f134d9d
+alias ldadd rs=2 rt=30 rn=0 cases=1920  hash=def8b4dbf28083fd
+alias ldadd rs=2 rt=4 rn=30 cases=1920  hash=d414dd73a0b8c70d
+alias ldadd rs=30 rt=30 rn=30 cases=1920  hash=2c2d7d54f1a165d5
+alias ldadd rs=31 rt=0 rn=0 cases=1920  hash=0199547d796c69d9
+alias ldadd rs=0 rt=31 rn=0 cases=1920  hash=f451279f75488bc5
+alias ldadd rs=31 rt=31 rn=0 cases=1920  hash=30d531f676efd025
+alias ldadd rs=30 rt=0 rn=0 cases=1920  hash=098669dfb0735d25
+alias ldclr rs=2 rt=2 rn=0 cases=1920  hash=8705d7945f1c1d45
+alias ldclr rs=2 rt=0 rn=0 cases=1920  hash=fa170c4388152d05
+alias ldclr rs=0 rt=4 rn=0 cases=1920  hash=3fb398899aae8e1d
+alias ldclr rs=0 rt=0 rn=0 cases=1920  hash=be711a0893e635ed
+alias ldclr rs=3 rt=2 rn=3 cases=1920  hash=7583b925238c73e5
+alias ldclr rs=2 rt=3 rn=3 cases=1920  hash=072c5e3efb4e8385
+alias ldclr rs=30 rt=4 rn=0 cases=1920  hash=d2406bc3612dcb15
+alias ldclr rs=2 rt=30 rn=0 cases=1920  hash=14de03f530b07395
+alias ldclr rs=2 rt=4 rn=30 cases=1920  hash=725767b79cd68dcd
+alias ldclr rs=30 rt=30 rn=30 cases=1920  hash=5479c74c57c77c6d
+alias ldclr rs=31 rt=0 rn=0 cases=1920  hash=0199547d796c69d9
+alias ldclr rs=0 rt=31 rn=0 cases=1920  hash=688511dc5cfa4ab5
+alias ldclr rs=31 rt=31 rn=0 cases=1920  hash=30d531f676efd025
+alias ldclr rs=30 rt=0 rn=0 cases=1920  hash=665304b0960a6d85
+alias ldeor rs=2 rt=2 rn=0 cases=1920  hash=e937b2a103db3e21
+alias ldeor rs=2 rt=0 rn=0 cases=1920  hash=01e84748f8359f89
+alias ldeor rs=0 rt=4 rn=0 cases=1920  hash=81cdc5dcd777b019
+alias ldeor rs=0 rt=0 rn=0 cases=1920  hash=b40baaf08e24cf51
+alias ldeor rs=3 rt=2 rn=3 cases=1920  hash=11ad93f2c7b63aa9
+alias ldeor rs=2 rt=3 rn=3 cases=1920  hash=109fabeaeda6e729
+alias ldeor rs=30 rt=4 rn=0 cases=1920  hash=f6137805b7dc6711
+alias ldeor rs=2 rt=30 rn=0 cases=1920  hash=f2e3219e6d4908b1
+alias ldeor rs=2 rt=4 rn=30 cases=1920  hash=843ca1c182637021
+alias ldeor rs=30 rt=30 rn=30 cases=1920  hash=8527377b74281e91
+alias ldeor rs=31 rt=0 rn=0 cases=1920  hash=0199547d796c69d9
+alias ldeor rs=0 rt=31 rn=0 cases=1920  hash=cc3ad9ee700b325d
+alias ldeor rs=31 rt=31 rn=0 cases=1920  hash=30d531f676efd025
+alias ldeor rs=30 rt=0 rn=0 cases=1920  hash=a69257e62d04f189
+alias ldset rs=2 rt=2 rn=0 cases=1920  hash=a889a4ed8a7a407d
+alias ldset rs=2 rt=0 rn=0 cases=1920  hash=54c99ff0c5c18cdd
+alias ldset rs=0 rt=4 rn=0 cases=1920  hash=d190042509c4f06d
+alias ldset rs=0 rt=0 rn=0 cases=1920  hash=9fff12878bea436d
+alias ldset rs=3 rt=2 rn=3 cases=1920  hash=d7278863114e5625
+alias ldset rs=2 rt=3 rn=3 cases=1920  hash=e88c0fee4fbdd43d
+alias ldset rs=30 rt=4 rn=0 cases=1920  hash=0e8b41c88d6f4a0d
+alias ldset rs=2 rt=30 rn=0 cases=1920  hash=bc37e420ee6c679d
+alias ldset rs=2 rt=4 rn=30 cases=1920  hash=11b78c98a9baa565
+alias ldset rs=30 rt=30 rn=30 cases=1920  hash=83021ebb83157ced
+alias ldset rs=31 rt=0 rn=0 cases=1920  hash=0199547d796c69d9
+alias ldset rs=0 rt=31 rn=0 cases=1920  hash=a071af973ea4a985
+alias ldset rs=31 rt=31 rn=0 cases=1920  hash=30d531f676efd025
+alias ldset rs=30 rt=0 rn=0 cases=1920  hash=0f5561da515942dd
+alias ldsmax rs=2 rt=2 rn=0 cases=1920  hash=4f8fad446cb331bd
+alias ldsmax rs=2 rt=0 rn=0 cases=1920  hash=bb0dc16d37b3d565
+alias ldsmax rs=0 rt=4 rn=0 cases=1920  hash=373d11c94947db8d
+alias ldsmax rs=0 rt=0 rn=0 cases=1920  hash=05441614253806e5
+alias ldsmax rs=3 rt=2 rn=3 cases=1920  hash=47ee8d39faa19ead
+alias ldsmax rs=2 rt=3 rn=3 cases=1920  hash=ea698fe4009932f5
+alias ldsmax rs=30 rt=4 rn=0 cases=1920  hash=f416b63b94b80015
+alias ldsmax rs=2 rt=30 rn=0 cases=1920  hash=3fb5f007cf327435
+alias ldsmax rs=2 rt=4 rn=30 cases=1920  hash=1bdc8a354f4e4c15
+alias ldsmax rs=30 rt=30 rn=30 cases=1920  hash=72e5636fc2ebab45
+alias ldsmax rs=31 rt=0 rn=0 cases=1920  hash=5241a4254de813f9
+alias ldsmax rs=0 rt=31 rn=0 cases=1920  hash=0a440fce14d50265
+alias ldsmax rs=31 rt=31 rn=0 cases=1920  hash=03b3f05f0d4b15e5
+alias ldsmax rs=30 rt=0 rn=0 cases=1920  hash=278aad0273ee6ee5
+alias ldsmin rs=2 rt=2 rn=0 cases=1920  hash=642398834bb25e6d
+alias ldsmin rs=2 rt=0 rn=0 cases=1920  hash=2aeb727c0442debd
+alias ldsmin rs=0 rt=4 rn=0 cases=1920  hash=87242c6bdeda5f35
+alias ldsmin rs=0 rt=0 rn=0 cases=1920  hash=79c4a75234069fad
+alias ldsmin rs=3 rt=2 rn=3 cases=1920  hash=4434cbe83206dba5
+alias ldsmin rs=2 rt=3 rn=3 cases=1920  hash=8cfc5a0708fcc3fd
+alias ldsmin rs=30 rt=4 rn=0 cases=1920  hash=6199ba11948180e5
+alias ldsmin rs=2 rt=30 rn=0 cases=1920  hash=259afaa947d4fd35
+alias ldsmin rs=2 rt=4 rn=30 cases=1920  hash=0decd1230fddba35
+alias ldsmin rs=30 rt=30 rn=30 cases=1920  hash=ec1e4fbbd3d94b0d
+alias ldsmin rs=31 rt=0 rn=0 cases=1920  hash=12ca324e8007b565
+alias ldsmin rs=0 rt=31 rn=0 cases=1920  hash=fbe8ab6b028d297d
+alias ldsmin rs=31 rt=31 rn=0 cases=1920  hash=eb64e276ad59d1a1
+alias ldsmin rs=30 rt=0 rn=0 cases=1920  hash=76c54061f76c029d
+alias ldumax rs=2 rt=2 rn=0 cases=1920  hash=57c425248429f575
+alias ldumax rs=2 rt=0 rn=0 cases=1920  hash=68ba21776483fbdd
+alias ldumax rs=0 rt=4 rn=0 cases=1920  hash=a8089bf6d5716cf5
+alias ldumax rs=0 rt=0 rn=0 cases=1920  hash=ef700216e9c47db5
+alias ldumax rs=3 rt=2 rn=3 cases=1920  hash=83efbb8cf1e09b0d
+alias ldumax rs=2 rt=3 rn=3 cases=1920  hash=df3dff90dcf9c64d
+alias ldumax rs=30 rt=4 rn=0 cases=1920  hash=b0068b215f533c65
+alias ldumax rs=2 rt=30 rn=0 cases=1920  hash=ab2b13887d66fe75
+alias ldumax rs=2 rt=4 rn=30 cases=1920  hash=214f5b123a1df7cd
+alias ldumax rs=30 rt=30 rn=30 cases=1920  hash=16f82f43fa9caf35
+alias ldumax rs=31 rt=0 rn=0 cases=1920  hash=0199547d796c69d9
+alias ldumax rs=0 rt=31 rn=0 cases=1920  hash=887ddfde0a9b4005
+alias ldumax rs=31 rt=31 rn=0 cases=1920  hash=30d531f676efd025
+alias ldumax rs=30 rt=0 rn=0 cases=1920  hash=9be083000ad6f81d
+alias ldumin rs=2 rt=2 rn=0 cases=1920  hash=7afa31206dd0f625
+alias ldumin rs=2 rt=0 rn=0 cases=1920  hash=c4a186dee708df85
+alias ldumin rs=0 rt=4 rn=0 cases=1920  hash=200db3cb3f0bb315
+alias ldumin rs=0 rt=0 rn=0 cases=1920  hash=b141f561eda95d75
+alias ldumin rs=3 rt=2 rn=3 cases=1920  hash=f99f9673372e308d
+alias ldumin rs=2 rt=3 rn=3 cases=1920  hash=a064f2d1c5e92245
+alias ldumin rs=30 rt=4 rn=0 cases=1920  hash=92f0b16104678df5
+alias ldumin rs=2 rt=30 rn=0 cases=1920  hash=a3ae2770a8e69495
+alias ldumin rs=2 rt=4 rn=30 cases=1920  hash=fc57d83605e66fed
+alias ldumin rs=30 rt=30 rn=30 cases=1920  hash=fde668f6bc2b3cf5
+alias ldumin rs=31 rt=0 rn=0 cases=1920  hash=48aa74dac9d560c5
+alias ldumin rs=0 rt=31 rn=0 cases=1920  hash=7f837cb48dda01c5
+alias ldumin rs=31 rt=31 rn=0 cases=1920  hash=79b7fbd8a1a824c9
+alias ldumin rs=30 rt=0 rn=0 cases=1920  hash=6431d9cda648d5e5
+alias swp rs=2 rt=2 rn=0 cases=1920  hash=5060275605bc252d
+alias swp rs=2 rt=0 rn=0 cases=1920  hash=fc10c17db0e5bffd
+alias swp rs=0 rt=4 rn=0 cases=1920  hash=705deb3031b1cb3d
+alias swp rs=0 rt=0 rn=0 cases=1920  hash=0ba6c32f91cc7bbd
+alias swp rs=3 rt=2 rn=3 cases=1920  hash=6426ac705cab1e1d
+alias swp rs=2 rt=3 rn=3 cases=1920  hash=a0357597179decfd
+alias swp rs=30 rt=4 rn=0 cases=1920  hash=fda82dd3c602893d
+alias swp rs=2 rt=30 rn=0 cases=1920  hash=972db8296a1fa8fd
+alias swp rs=2 rt=4 rn=30 cases=1920  hash=af30c87b2878082d
+alias swp rs=30 rt=30 rn=30 cases=1920  hash=6c95469000ac105d
+alias swp rs=31 rt=0 rn=0 cases=1920  hash=48aa74dac9d560c5
+alias swp rs=0 rt=31 rn=0 cases=1920  hash=3614fb54a6b37a31
+alias swp rs=31 rt=31 rn=0 cases=1920  hash=79b7fbd8a1a824c9
+alias swp rs=30 rt=0 rn=0 cases=1920  hash=2861366010a6bd5d
+alias cas rs=2 rt=2 rn=0 cases=768   hash=a46cf8090a522ed5
+alias cas rs=2 rt=0 rn=0 cases=768   hash=1806b9e0ef45bfdd
+alias cas rs=0 rt=4 rn=0 cases=768   hash=ce96193acf8a5fa1
+alias cas rs=0 rt=0 rn=0 cases=768   hash=e107de3b40a177f5
+alias cas rs=3 rt=2 rn=3 cases=768   hash=2a9a24d83ff05701
+alias cas rs=2 rt=3 rn=3 cases=768   hash=30fdaa4a76991b3d
+alias cas rs=30 rt=4 rn=0 cases=768   hash=dee9fb9a21f64241
+alias cas rs=2 rt=30 rn=0 cases=768   hash=e66c8c818f578499
+alias cas rs=2 rt=4 rn=30 cases=768   hash=25f9af2b544daee9
+alias cas rs=30 rt=30 rn=30 cases=768   hash=d54a25a7b3947cf5
+alias cas rs=31 rt=0 rn=0 cases=768   hash=454cf80a4946fe05
+alias cas rs=0 rt=31 rn=0 cases=768   hash=6c0091843498c0dd
+alias cas rs=31 rt=31 rn=0 cases=768   hash=0e637d1d01dc1425
+alias cas rs=30 rt=0 rn=0 cases=768   hash=09bef457925f067d
+alias casp rs=2 rt=2 rn=0 cases=1536  hash=2a63b6f184b89b35
+alias casp rs=2 rt=4 rn=0 cases=1536  hash=a171c59bf9ae4ae5
+alias casp rs=2 rt=4 rn=3 cases=1536  hash=bc17e9cb5f6f72d5
+alias casp rs=2 rt=4 rn=5 cases=1536  hash=44f6ae64ddf52385
+alias casp rs=4 rt=2 rn=3 cases=1536  hash=bcd02812f603dd45
+alias casp rs=2 rt=4 rn=2 cases=1536  hash=5e90a1e31e467f95
+alias casp rs=2 rt=4 rn=4 cases=1536  hash=2468bca349d3c665
+alias casp rs=0 rt=2 rn=1 cases=1536  hash=2b5e3694082fa2d5
+alias casp rs=0 rt=0 rn=0 cases=1536  hash=bdf21194dff749b5
+alias casp rs=30 rt=2 rn=0 cases=1536  hash=dc962c419a71e42d
+alias casp rs=2 rt=30 rn=0 cases=1536  hash=d85ce45841c9fd85
+alias casp rs=30 rt=30 rn=0 cases=1536  hash=f4b7f0fd526edc15
+alias casp rs=30 rt=4 rn=2 cases=1536  hash=5ec9f08fe340522d
+alias casp rs=2 rt=4 rn=30 cases=1536  hash=f4ada563f96da4e5
+threads: ldaddal counter=40000 (want 40000)  casal counter=20000 (want 20000)
+errpaths: 0 failures
+TOTAL groups=786 hash=854b78ec79e9d8bf

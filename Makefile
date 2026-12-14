@@ -6,7 +6,7 @@ OBJDUMP := $(CROSS)objdump
 QEMU    ?= qemu-aarch64
 
 # コア: ARMv8.0 (Cortex-A57) 命令のみ。FP/NEON不使用 (EL2/カーネルのトラップ文脈で安全に使うため)
-CORE_FLAGS := -O2 -mcpu=cortex-a57 -mgeneral-regs-only -mno-outline-atomics \
+CORE_FLAGS := -O2 -mcpu=cortex-a57 -mgeneral-regs-only -mno-outline-atomics -ffixed-x18 \
               -ffreestanding -fno-stack-protector -fno-builtin -Wall -Wextra
 # テスト: glibc静的リンク (v8.0)。LSE命令はテスト内でだけ target("+lse") で使う
 TEST_FLAGS := -O1 -march=armv8-a -mno-outline-atomics -static -pthread -Wall -Wextra
@@ -25,6 +25,9 @@ check: lse_emul.o
 	@$(OBJDUMP) -d lse_emul.o > lse_emul.dis
 	@if grep -E '\s((ld|st)(add|clr|eor|set|smax|smin|umax|umin)|swp|cas)[a-z]*\s' lse_emul.dis; then \
 	  echo "NG: core contains LSE instructions"; exit 1; else echo "OK: core contains no LSE instructions"; fi
+	@# Windows ARM64 では x18 が KPCR/TEB を指す予約レジスタ。コアが触ると、ネストした例外で壊れる
+	@if grep -E '\b[xw]18\b' lse_emul.dis; then \
+	  echo "NG: core uses x18 (platform register)"; exit 1; else echo "OK: core does not use x18"; fi
 
 test: test_lse check
 	@set -e; \
