@@ -7,9 +7,12 @@
  *   Linux arch/arm64/include/asm/atomic_ll_sc.h
  *
  * 設計メモ
- *  - 順序付けは常に LDAXR/STLXR (acquire+release) を使う。
- *    A/L ビットが付いていない緩い命令に対して強い順序を与えるのは
- *    アーキテクチャ上許される (見える挙動が強くなるだけ)。
+ *  - 順序付けは常に LDAXR/STLXR + DMB ISH (フルバリア)。
+ *    LDAXR/STLXR だけでは前後のアクセスがループ内へ入り込めるため、
+ *    LSE の AL 付き命令より弱くなる (Linux の atomic_ll_sc.h も DMB を足す)。
+ *    緩い命令に強い順序を与えるのはアーキテクチャ上許される。
+ *  - CASP は不一致でも読んだ値を STLXP で書き戻す。LDAXP 単体では
+ *    128bit の読み出しがアトミックである保証が無い (引き裂かれ得る)。
  *  - このファイル自体は ARMv8.0 命令だけでできていること
  *    (Makefile の `make check` で objdump して LSE 命令が無いことを確認)。
  *  - ループ中はメモリアクセスを挟まない: 演算は全部インラインasm内で行う。
@@ -43,6 +46,7 @@ static uint64_t rmw_##OPN##_##SZN(void *p, uint64_t v)                     \
         OPM(R, SX, ZX)                                                     \
         "   stlxr" SFX " %w2, %" R "1, [%3]\n"                             \
         "   cbnz  %w2, 1b\n"                                               \
+        "   dmb   ish\n"                                                    \
         : "=&r"(old), "=&r"(nv), "=&r"(st)                                 \
         : "r"(p), "r"(v)                                                   \
         : "cc", "memory");                                                 \
@@ -90,6 +94,7 @@ static uint64_t cas_##SZN(void *p, uint64_t e, uint64_t d)                 \
         "   stlxr" SFX " %w1, %" R "4, [%2]\n"                             \
         "   cbnz  %w1, 1b\n"                                               \
         "2: clrex\n"                                                       \
+        "   dmb   ish\n"                                                    \
         : "=&r"(old), "=&r"(st)                                            \
         : "r"(p), "r"(e), "r"(d)                                           \
         : "cc", "memory");                                                 \
@@ -121,7 +126,10 @@ static void casp_##SZN(void *p, uint64_t e0, uint64_t e1,                  \
         "   b.ne  2f\n"                                                    \
         "   stlxp %w2, %" R "6, %" R "7, [%3]\n"                           \
         "   cbnz  %w2, 1b\n"                                               \
-        "2: clrex\n"                                                       \
+        "   b     3f\n"                                                     \
+        "2: stlxp %w2, %" R "0, %" R "1, [%3]\n"                            \
+        "   cbnz  %w2, 1b\n"                                                \
+        "3: dmb   ish\n"                                                    \
         : "=&r"(a), "=&r"(b), "=&r"(st)                                    \
         : "r"(p), "r"(e0), "r"(e1), "r"(d0), "r"(d1)                       \
         : "cc", "memory");                                                 \

@@ -47,9 +47,13 @@ int r = lse_emulate(&c, insn);                       // insn = *(u32*)elr
 
 ## 設計上の判断
 
-- **順序付けは常に acquire+release (LDAXR/STLXR)**。A/L ビットなしの緩い命令に
-  強い順序を与えるのは許される (見える挙動が強くなるだけ)。
+- **順序付けは常に LDAXR/STLXR + `DMB ISH`**。LDAXR/STLXR だけでは `*AL` 命令のフルバリア相当にならない。
+  A/L ビットなしの緩い命令に強い順序を与えるのは許される (見える挙動が強くなるだけ)。
+- **CASP は不一致時も読んだ値を書き戻す** (128bit を引き裂かれずに読むため)。読み取り専用ページでは fault する。
 - ループ内にメモリアクセスを挟まない (演算は全てインライン asm)。排他モニタを壊さないため。
+- **組み込み側の責任**: コアは渡されたアドレスを現在の特権・アドレス空間でそのまま触る。
+  EL1/EL2 から EL0 の命令を代行する場合は、アドレスの権限確認と変換、アクセス中の fault の回収が必要
+  (そのままだと EL0 がカーネルのメモリを読み書きできる)。SP ベース時の 16byte アラインチェックもしていない。
 - LSE は前進保証があるが LL/SC は無い。極端な競合でライブロックし得る (短いループなので実用上は稀)。
 - 対象外: `LDAPR` (FEAT_LRCPC)、`LD64B` 系 (FEAT_LS64)、LSE128 → `LSE_NOT_LSE`。
 
@@ -130,6 +134,32 @@ winx/T210 のケースは ATF のソースを自分たちでビルドできる�
 その他の障害: T210 には Windows 用 GPU ドライバ (WDDM) が無く、ACPI も CPU/GIC/timer/UART のみ。
 LSE を解決しても SD/USB/表示/入力ドライバは未整備 (winx の README 参照)。
 まずは Win10 ARM64 / Win11 23H2 以前で winx を起動させるほうが先。
+
+## 先行事例の調査 (2026-12-14, ソースを読んだだけで実機未確認)
+
+| リポジトリ | 読んだ版 | lift81 に関係する点 |
+|---|---|---|
+| [DanilKhmyrov/windows-switch](https://github.com/DanilKhmyrov/windows-switch) (GPL-2.0) | `29ac2fc` | EL2 常駐 shim があり、UEFI と Windows は EL1。PSCI CPU_ON の横取りと stage-2 が実装済み。実機確認は Mariko (T210B01) のみ。24H2 以降は LSE が無いため動かないと明記 |
+| [steck0714/winx](https://github.com/steck0714/winx) | `2a081e2` | `PrePi/AArch64/ArchPrePi.c` は EL2 なら `HCR_EL2=TGE` を書くだけで、EL1 へ降りない |
+| [ruje0504-2/winx](https://github.com/ruje0504-2/winx) | `5fd4994` | 上と同じ構成。Windows 11 23H2 の起動報告 (Switch Lite) |
+| [hayato41200/Windows-for-Switch](https://github.com/hayato41200/Windows-for-Switch) | `83a5d7d` | T210 (Erista) で 22H2 / 23H2 の動作報告。UEFI は `ArmPlatformPkg/PrePi/PeiUniCore` を使用 |
+
+### 設計への影響
+
+- **組み込み先の第一候補は windows-switch の `shim/shim.S`。** 案A で新しく作る予定だった部分の多くが既にある。
+- **`lse_emulate` は EL2 で直接呼ばず、EL1 で実行する。** shim の EL2 は MMU が無効なので、ゲストの仮想アドレスを扱えず、排他アクセスの動作も保証されない。
+- 追加が必要なもの: EL1 ベクタページの stage-2 XN 化、そのフォルト (EC `0x20`) の処理、EL1 側のスタブ。
+- 要確認: Windows が `ID_AA64ISAR0_EL1` で LSE の有無を先に調べる場合は、`HCR_EL2.TID3` でトラップして値を偽装する必要がある。
+- shim にコードを足すときは末尾に置く (`el1_sync` が 16 byte ずれると初期 UEFI が固まった、というコメントがある)。
+
+## EL1 接続層 (`el1/`)
+
+EL1 の Undefined Instruction 例外から `lse_emulate` を呼ぶベクタ入口。`make -C el1 test` で
+`qemu-system-aarch64 -M virt -cpu cortex-a57` 上で確認する (MMU off)。
+
+- 扱うのは EL1 発の例外だけ。EL0 発は、権限を守ったアクセスが未実装のため接続していない。
+- **Windows のベクタにはまだ差し込んでいない。** EL2 側の stage-2 XN トラップと差し替え処理が必要。
+- エミュレーション中のメモリ fault は回収しない (ELR/SPSR が上書きされ、元のハンドラに渡る)。
 
 ## 参考にした GitHub 上のコード
 

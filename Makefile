@@ -22,7 +22,8 @@ test_lse: test_lse.c lse_emul.c lse_emul.h
 
 # コアがLSE命令を1つも含まないこと (= T210でそのまま動くこと) を確認
 check: lse_emul.o
-	@if $(OBJDUMP) -d lse_emul.o | grep -E '\s(ld(add|clr|eor|set|smax|smin|umax|umin)[a-z]*|swp[a-z]*|cas[a-z]*|stadd[a-z]*|stclr[a-z]*|steor[a-z]*|stset[a-z]*)\s' ; then \
+	@$(OBJDUMP) -d lse_emul.o > lse_emul.dis
+	@if grep -E '\s((ld|st)(add|clr|eor|set|smax|smin|umax|umin)|swp|cas)[a-z]*\s' lse_emul.dis; then \
 	  echo "NG: core contains LSE instructions"; exit 1; else echo "OK: core contains no LSE instructions"; fi
 
 test: test_lse check
@@ -39,5 +40,5 @@ test: test_lse check
 	  || { echo "FAIL: 差分あり (diff.txt)"; head diff.txt; exit 1; }
 
 clean:
-	rm -f *.o test_lse out_*.txt err_*.txt diff.txt
+	rm -f *.o test_lse out_*.txt err_*.txt diff.txt lse_emul.dis
 .PHONY: all check test clean
