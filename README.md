@@ -172,4 +172,4 @@ EL1 の Undefined Instruction 例外から `lse_emulate` を呼ぶベクタ入�
 - WOA-Project/Lumia950XLPkg (`PrePi/HvcPatch.h`, `Pi.c`) — 他機種での実例: EL2 で SMC/HVC をトラップしてPSCIを書き換える手法が実際にWindows ARM64ブートで機能している根拠
 - Linux `arch/arm64/kernel/armv8_deprecated.c` — 未定義命令フック + `ldxr/stxr` による SWP エミュレーションの先例
 
-LSE エミュレーションを公開している既存プロジェクトは、検索した範囲では見つからなかった。
+LSE エミュレーションを公開している既存プロジェクトは、検索した範囲ではWindowsを動かすプロジェクトでは見つからなかった。
